@@ -1,0 +1,57 @@
+# ---- 数据与运行产物（含真实日志分析结果，绝不入库）----
+/data/
+backend/data/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite3
+backend/dist/
+release/
+*.zip
+
+# ---- 运行时残留 ----
+*.log
+session.json
+app.lock
+config/config.json
+
+# ---- 前端 ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+backend/build/
+*.spec.bak
+
+# ---- 测试临时数据（性能压测日志 / 探针产物）----
+backend/tests/tmp_*/
+backend/tests/*_probe*/
+backend/tests/*_probe2/
+backend/tests/*_data/
+backend/tests/samples/*.log
+backend/tests/samples/*.gz
+backend/tests/samples/**/*.db
+backend/tests/*.log
+backend/tests/tmp_config.json
+backend/tests/perf_results.json
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 审查脚本与截图（一次性验收产物，不随源码分发）----
+review/
+
+# ---- 临时 ----
+*.tmp
