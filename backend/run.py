@@ -142,6 +142,9 @@ def main() -> int:
 
     cfg = AppConfig()
     if args.data_dir:
+        # 隔离：--data-dir 指定的实例，配置文件跟随数据目录，
+        # 避免多个实例互相覆盖主机上的 config/config.json（端口、脱敏等）。
+        cfg = AppConfig(config_path=Path(args.data_dir) / "config.json")
         cfg.set_data_dir(args.data_dir)
 
     ok, msg = cfg.check_data_dir()

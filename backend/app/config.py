@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "HongTrail"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 SCHEMA_VERSION = 1
 PARSER_VERSION = "1.0"
 

@@ -261,6 +261,8 @@ export default {
       try {
         await api('/settings', {}, { method: 'PUT', body: { sensitive: this.sensitive } })
         this.notify('已保存：展示与导出即刻按新规则脱敏')
+        // 立即重新拉取，让页面上的脱敏效果同步生效（无需手动刷新）
+        this.load()
       } catch (e) { this.notify(e.message, 'err') }
     },
     async savePerf() {

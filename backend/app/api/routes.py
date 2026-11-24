@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
+from ..config import APP_VERSION
 from ..core.db import connect, WriterQueue
 from ..core.fsutil import list_dir, list_drives
 from ..core.filters import SensitiveFilter, mask_ip, mask_url
@@ -72,7 +73,7 @@ def bootstrap(request: Request, body: BootstrapBody):
 
 @router.get("/health")
 def health(request: Request):
-    return {"ok": True, "version": request.app.state.cfg.get("__version", "1.0.0")}
+    return {"ok": True, "version": request.app.state.cfg.get("__version", APP_VERSION)}
 
 
 # ============================================================ 文件浏览
@@ -1217,8 +1218,11 @@ def download_report(request: Request, tid: int, rid: int):
     path = Path(request.app.state.cfg.reports_dir) / r["file"]
     if not path.exists():
         raise HTTPException(410, "报告文件已不存在（可能被手动清理），记录状态保留")
+    # 禁止缓存：报告一旦删除/重建，浏览器不得继续持有旧副本
     return FileResponse(str(path), media_type="text/html; charset=utf-8",
-                        filename=r["file"])
+                        filename=r["file"],
+                        headers={"Cache-Control": "no-store, must-revalidate",
+                                 "Pragma": "no-cache"})
 
 
 @router.delete("/tasks/{tid}/reports/{rid}")
