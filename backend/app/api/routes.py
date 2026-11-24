@@ -72,7 +72,7 @@ def bootstrap(request: Request, body: BootstrapBody):
 
 @router.get("/health")
 def health(request: Request):
-    return {"ok": True, "version": request.app.state.cfg.get("__version", "0.1.0")}
+    return {"ok": True, "version": request.app.state.cfg.get("__version", "1.0.0")}
 
 
 # ============================================================ 文件浏览

@@ -1974,7 +1974,7 @@ def generate_report(cfg, filter_override, task_row, params) -> dict:
             "project_name": params.get("project_name") or t["name"],
             "time_min": t["time_min"], "time_max": t["time_max"],
             "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "tool": "HongTrail LogAnalyzer v0.1.0",
+            "tool": "HongTrail LogAnalyzer v1.0.0",
             "mask_note": "；".join(mask_bits) if mask_bits else "未启用",
             "file_count": file_count, "files_note": files_note,
             "timezone": "UTC", "scope": scope_lines,

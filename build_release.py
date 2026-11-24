@@ -74,6 +74,13 @@ def copy_assets():
     readme = ROOT / "README.md"
     if readme.is_file():
         shutil.copy2(readme, RELEASE / "README.md")
+    docs = ROOT / "docs"
+    if docs.is_dir():
+        docs_dest = RELEASE / "docs"
+        if docs_dest.exists():
+            shutil.rmtree(docs_dest)
+        shutil.copytree(docs, docs_dest)
+        print(f"     已复制 docs（含 {len(list((docs_dest / 'images').glob('*.png'))) if (docs_dest / 'images').is_dir() else 0} 张配图）")
 
 
 def make_clean_data():
